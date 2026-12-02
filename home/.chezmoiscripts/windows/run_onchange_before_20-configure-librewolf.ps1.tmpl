@@ -1,10 +1,6 @@
 # vim: ft=ps1
 
-{{ if (and (not .ephemeral) (not .headless)) -}}
-
-$script = Join-Path '{{ .chezmoi.workingTree }}' 'home\helpers\windows\setup-librewolf-extensions.ps1'
+$script = Join-Path '{{ .chezmoi.workingTree }}' 'util\windows\setup-librewolf-extensions.ps1'
 
 # Install extensions
 & $script -AddonId 'vimium-c@gdh1995.cn'
-
-{{ end -}}

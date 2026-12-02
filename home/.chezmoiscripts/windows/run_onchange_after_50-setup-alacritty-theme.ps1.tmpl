@@ -1,10 +1,8 @@
 # vim: ft=ps1
 
-{{ if (and (not .ephemeral) (not .headless)) -}}
-
 $ErrorActionPreference = 'Stop'
 
-$lib = Join-Path '{{ .chezmoi.workingTree }}' 'home\helpers\windows\lib.ps1'
+$lib = Join-Path '{{ .chezmoi.workingTree }}' 'util\windows\lib.ps1'
 . $lib
 
 if (-not $isAdmin) {
@@ -20,7 +18,7 @@ if (-not $isAdmin) {
 
 # Setup theme watcher
 $taskName = "Alacritty Theme Watcher"
-$script = Join-Path '{{ .chezmoi.workingTree }}' 'home\helpers\windows\alacritty-theme-watcher.ps1'
+$script = Join-Path '{{ .chezmoi.workingTree }}' 'util\windows\alacritty-theme-watcher.ps1'
 
 function Start-ThemeWatcher {
   Start-ScheduledTask -TaskName $taskName
@@ -64,5 +62,3 @@ function Setup-ThemeSwitcher {
 
 # TODO: Revisit
 # Setup-ThemeSwitcher
-
-{{ end -}}

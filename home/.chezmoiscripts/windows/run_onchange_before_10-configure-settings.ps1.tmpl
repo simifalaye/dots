@@ -1,10 +1,8 @@
 # vim: ft=ps1
 
-{{ if (and (not .ephemeral) (not .headless)) -}}
-
 $ErrorActionPreference = 'Stop'
 
-$lib = Join-Path '{{ .chezmoi.workingTree }}' 'home\helpers\windows\lib.ps1'
+$lib = Join-Path '{{ .chezmoi.workingTree }}' 'util\windows\lib.ps1'
 . $lib
 
 if (-not $isAdmin) {
@@ -172,6 +170,24 @@ $Settings = @(
     # Disables automatic resizing of adjacent windows when snapping windows.
     @{ Path = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'JointResize'; Type = 'DWord'; Value = 0 }
 
+    # # Enables window snapping when dragging windows to screen edges.
+    # @{ Path = 'HKCU:\Control Panel\Desktop'; Name = 'WindowArrangementActive'; Type = 'String'; Value = '1' }
+    #
+    # # Enables automatically resizing snapped windows to fill available space.
+    # @{ Path = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'SnapFill'; Type = 'DWord'; Value = 1 }
+    #
+    # # Enables Snap Assist suggestions for other windows to place alongside a snapped window.
+    # @{ Path = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'SnapAssist'; Type = 'DWord'; Value = 1 }
+    #
+    # # Enables automatic resizing of adjacent windows when resizing a snapped window.
+    # @{ Path = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'JointResize'; Type = 'DWord'; Value = 1 }
+    #
+    # # Enables Snap layouts when hovering over a window's maximize button.
+    # @{ Path = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'EnableSnapAssistFlyout'; Type = 'DWord'; Value = 1 }
+    #
+    # # Enables the Snap bar when dragging a window to the top of the screen.
+    # @{ Path = 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name = 'EnableSnapBar'; Type = 'DWord'; Value = 1 }
+
     #
     # Typing — Autocorrection
     #
@@ -267,5 +283,3 @@ if ($restartRequired) {
 }
 
 Write-Warn "Remember to disable animations in Settings > Accessibility > Visual effects > Animation effects"
-
-{{ end -}}

@@ -1,10 +1,8 @@
 # vim: ft=ps1
 
-{{ if (and (not .ephemeral) (not .headless)) -}}
-
 $ErrorActionPreference = 'Stop'
 
-$lib = Join-Path '{{ .chezmoi.workingTree }}' 'home\helpers\windows\lib.ps1'
+$lib = Join-Path '{{ .chezmoi.workingTree }}' 'util\windows\lib.ps1'
 . $lib
 
 if (-not $isAdmin) {
@@ -29,5 +27,3 @@ if (-not $ctrl2cap) {
 }
 
 & $ctrl2cap /install /force
-
-{{ end -}}

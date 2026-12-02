@@ -1,10 +1,8 @@
 # vim: ft=ps1
 
-{{ if (and (not .ephemeral) (not .headless)) -}}
-
 $ErrorActionPreference = 'Stop'
 
-$lib = Join-Path '{{ .chezmoi.workingTree }}' 'home\helpers\windows\lib.ps1'
+$lib = Join-Path '{{ .chezmoi.workingTree }}' 'util\windows\lib.ps1'
 . $lib
 
 if (-not $isAdmin) {
@@ -92,5 +90,3 @@ if ($standbySeconds -ne 86400) {
         throw 'powercfg failed to set the AC standby timeout.'
     }
 }
-
-{{ end -}}

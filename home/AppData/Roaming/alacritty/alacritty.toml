@@ -39,6 +39,7 @@ shell = { program = "wsl" }
 bindings = [
   {key = "Space", mods = "Control", chars = "\u0000"},
   {key = "Key6", mods = "Control", chars = "\u001e"},
+  {key = "Semicolon", mods = "Control", chars = "\u001b[59;5u"},
 ]
 
 [env]

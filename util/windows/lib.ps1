@@ -269,8 +269,3 @@ function GetExePath {
 #
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-$gsudo = GetExePath `
-    -Directories @(
-        (Join-Path $env:ProgramFiles 'gsudo\Current')
-    ) `
-    -ExeName @('gsudo.exe')

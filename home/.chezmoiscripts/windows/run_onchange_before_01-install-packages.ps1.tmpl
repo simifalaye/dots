@@ -1,10 +1,8 @@
 # vim: ft=ps1
 
-{{ if (and (not .ephemeral) (not .headless)) -}}
-
 $ErrorActionPreference = 'Stop'
 
-$lib = Join-Path '{{ .chezmoi.workingTree }}' 'home\helpers\windows\lib.ps1'
+$lib = Join-Path '{{ .chezmoi.workingTree }}' 'util\windows\lib.ps1'
 . $lib
 
 if (-not $isAdmin) {
@@ -20,15 +18,11 @@ if (-not $isAdmin) {
 
 {{ $packages := list
     "7zip.7zip"
-    "Chocolatey.Chocolatey"
     "Git.Git"
     "GitHub.cli"
     "Microsoft.Sysinternals.Ctrl2Cap"
     "Alacritty.Alacritty"
-    "LGUG2Z.komorebi"
-    "LGUG2Z.whkd"
-    "LGUG2Z.masir"
-    "AmN.yasb"
+    "raycast"
     "jqlang.jq"
     "LibreWolf.LibreWolf"
     "Microsoft.WindowsTerminal" -}}
@@ -48,6 +42,12 @@ WingetInstall -AppIds @(
     "wez.wezterm"
     "twpayne.chezmoi"
     "Microsoft.PowerToys"
+    "Chocolatey.Chocolatey"
+    "LGUG2Z.komorebi"
+    "LGUG2Z.whkd"
+    "LGUG2Z.masir"
+    "AmN.yasb"
+    "Zebar"
     "Neovide.Neovide"
     "Dropbox.Dropbox"
     "Flow-Launcher.Flow.Launcher" -}}
@@ -60,4 +60,29 @@ WingetUninstall -AppIds @(
 {{ end -}}
 )
 
-{{ end -}}
+Write-Info "Removing Choco"
+
+$chocoPath = if ($env:ChocolateyInstall) {
+    $env:ChocolateyInstall
+} else {
+    "$env:ProgramData\chocolatey"
+}
+
+# Remove Chocolatey from machine PATH
+$machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+
+$newPath = ($machinePath -split ';' |
+    Where-Object {
+        $_ -and $_.TrimEnd('\') -ne $chocoPath.TrimEnd('\') -and
+        $_ -notlike "$chocoPath\*"
+    }) -join ';'
+
+[Environment]::SetEnvironmentVariable('Path', $newPath, 'Machine')
+
+# Remove Chocolatey installation and packages
+if (Test-Path $chocoPath) {
+    Remove-Item $chocoPath -Recurse -Force
+}
+
+# Remove Chocolatey environment variable
+[Environment]::SetEnvironmentVariable('ChocolateyInstall', $null, 'Machine')
